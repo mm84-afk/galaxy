@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Galaxy Heart Center Fixed</title>
+
+<style>
+/* 🌌 พื้นหลัง + จัดกลางจอ */
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at bottom, #020111, #000000);
+    font-family:sans-serif;
+}
+
+/* ⭐ ดาว */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.6;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+/* 💖 หัวใจลอยเรืองแสง */
+.heart-float{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:18px;
+    text-shadow:0 0 8px #ff4d6d,0 0 20px #ff1a75;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) scale(1);
+        opacity:1;
+    }
+
+    60%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-30vh) scale(1.6);
+        opacity:0;
+    }
+}
+
+
+
+/* ===== หัวใจกลาง ===== */
+.center{
+    position:relative;
+}
+
+/* container หัวใจ */
+.heart{
+    position:relative;
+    width:260px;
+    height:240px;
+    animation:pulse 1.6s infinite;
+}
+
+/* 💗 หัวใจทรงจริง */
+.layer{
+    position:absolute;
+    width:140px;
+    height:140px;
+    background:#ff0033;
+    transform:rotate(-45deg);
+    top:50%;
+    left:50%;
+    margin:-70px 0 0 -70px;
+}
+
+/* ทำให้เป็นหัวใจโค้ง */
+.layer::before,
+.layer::after{
+    content:'';
+    position:absolute;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:inherit;
+}
+
+.layer::before{ top:-70px; left:0; }
+.layer::after{ left:70px; top:0; }
+
+/* 🎨 ชั้นสี */
+.l1{background:#ff0033;}
+.l2{transform:scale(0.75) rotate(-45deg); background:#ff3366;}
+.l3{transform:scale(0.55) rotate(-45deg); background:#ff6699;}
+.l4{transform:scale(0.35) rotate(-45deg); background:#ff99cc;}
+
+/* ✏️ ข้อความอยู่กลางหัวใจ */
+.name{
+    position:absolute;
+    top:42%;   /* เดิม 50% → ขยับขึ้น */
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    width:100%;
+    color:white;
+    font-size:26px;
+    font-weight:bold;
+    text-shadow:0 0 10px pink,0 0 20px red;
+    z-index:10;
+}
+
+/* 💓 หัวใจเต้น */
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 💖 หัวใจกลาง -->
+<div class="center">
+    <div class="heart">
+
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+        <div class="layer l4"></div>
+
+        <!-- ✏️ เปลี่ยนชื่อได้ตรงนี้ -->
+        <div class="name">รักออร์แกนที่สุด!</div>
+
+    </div>
+</div>
+
+<script>
+
+/* ⭐ ดาว */
+for(let i=0;i<100;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.top=Math.random()*window.innerHeight+"px";
+    s.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(s);
+}
+
+/* 💖 หัวใจลอย */
+function heart(){
+    let h=document.createElement("div");
+    h.className="heart-float";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*window.innerWidth+"px";
+    h.style.animationDuration=(Math.random()*5+3)+"s";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),8000);
+}
+
+setInterval(heart,180);
+
+</script>
+
+</body>
+</html>
